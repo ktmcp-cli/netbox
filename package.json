@@ -1,34 +1,36 @@
 {
   "name": "@ktmcp-cli/netbox",
   "version": "1.0.0",
-  "description": "CLI for NetBox network infrastructure management",
-  "main": "bin/netbox.js",
-  "bin": {
-    "netbox": "./bin/netbox.js"
-  },
+  "description": "Production-ready CLI for NetBox API",
   "type": "module",
-  "scripts": {
-    "start": "node bin/netbox.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+  "main": "src/index.js",
+  "bin": {
+    "netbox": "bin/netbox.js"
   },
   "keywords": [
     "netbox",
-    "network",
-    "infrastructure",
-    "ipam",
-    "dcim",
-    "networking",
-    "datacenter",
-    "cli"
+    "cli",
+    "api",
+    "ktmcp"
   ],
   "author": "KTMCP",
   "license": "MIT",
   "dependencies": {
     "commander": "^12.0.0",
-    "axios": "^1.6.0",
-    "chalk": "^5.3.0"
+    "axios": "^1.6.7",
+    "chalk": "^5.3.0",
+    "ora": "^8.0.1",
+    "conf": "^12.0.0"
   },
   "engines": {
     "node": ">=18.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ktmcp-cli/netbox.git"
+  },
+  "homepage": "https://killthemcp.com/netbox-cli",
+  "publishConfig": {
+    "access": "public"
   }
 }

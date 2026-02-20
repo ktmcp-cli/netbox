@@ -1,114 +1,29 @@
 import axios from 'axios';
-import { loadConfig } from './config.js';
+import { getConfig } from './config.js';
 
-export async function listDevices(options = {}) {
-  const config = loadConfig();
+const BASE_URL = getConfig('baseUrl') || 'https://api.example.com';
 
-  if (!config.apiKey) {
-    throw new Error('API key not configured. Run: netbox configure');
-  }
-
-  const url = `${config.baseUrl}/dcim/devices/`;
-
-  try {
-    const response = await axios.get(url, {
-      headers: {
-        'Authorization': `Token ${config.apiKey}`,
-        'Content-Type': 'application/json'
-      },
-      params: {
-        limit: options.limit || 10,
-        offset: options.offset || 0
-      }
-    });
-
-    return response.data;
-  } catch (error) {
-    if (error.response) {
-      throw new Error(`API Error (${error.response.status}): ${error.response.data.detail || error.response.statusText}`);
+function getClient() {
+  const apiKey = getConfig('apiKey');
+  if (!apiKey) throw new Error('Not configured. Run: netbox config set --api-key YOUR_KEY');
+  return axios.create({
+    baseURL: BASE_URL,
+    headers: {
+      'Authorization': `Bearer ${apiKey}`,
+      'Content-Type': 'application/json'
     }
-    throw error;
-  }
+  });
 }
 
-export async function getDevice(deviceId) {
-  const config = loadConfig();
-
-  if (!config.apiKey) {
-    throw new Error('API key not configured. Run: netbox configure');
-  }
-
-  const url = `${config.baseUrl}/dcim/devices/${deviceId}/`;
-
-  try {
-    const response = await axios.get(url, {
-      headers: {
-        'Authorization': `Token ${config.apiKey}`,
-        'Content-Type': 'application/json'
-      }
-    });
-
-    return response.data;
-  } catch (error) {
-    if (error.response) {
-      throw new Error(`API Error (${error.response.status}): ${error.response.data.detail || error.response.statusText}`);
-    }
-    throw error;
-  }
+// Example API call
+export async function listResources() {
+  const client = getClient();
+  const res = await client.get('/resources');
+  return res.data;
 }
 
-export async function listSites(options = {}) {
-  const config = loadConfig();
-
-  if (!config.apiKey) {
-    throw new Error('API key not configured. Run: netbox configure');
-  }
-
-  const url = `${config.baseUrl}/dcim/sites/`;
-
-  try {
-    const response = await axios.get(url, {
-      headers: {
-        'Authorization': `Token ${config.apiKey}`,
-        'Content-Type': 'application/json'
-      },
-      params: {
-        limit: options.limit || 10,
-        offset: options.offset || 0
-      }
-    });
-
-    return response.data;
-  } catch (error) {
-    if (error.response) {
-      throw new Error(`API Error (${error.response.status}): ${error.response.data.detail || error.response.statusText}`);
-    }
-    throw error;
-  }
-}
-
-export async function getSite(siteId) {
-  const config = loadConfig();
-
-  if (!config.apiKey) {
-    throw new Error('API key not configured. Run: netbox configure');
-  }
-
-  const url = `${config.baseUrl}/dcim/sites/${siteId}/`;
-
-  try {
-    const response = await axios.get(url, {
-      headers: {
-        'Authorization': `Token ${config.apiKey}`,
-        'Content-Type': 'application/json'
-      }
-    });
-
-    return response.data;
-  } catch (error) {
-    if (error.response) {
-      throw new Error(`API Error (${error.response.status}): ${error.response.data.detail || error.response.statusText}`);
-    }
-    throw error;
-  }
+export async function getResource(id) {
+  const client = getClient();
+  const res = await client.get(`/resources/${id}`);
+  return res.data;
 }
